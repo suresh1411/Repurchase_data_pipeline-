@@ -11,7 +11,7 @@ steps:
         DAG_PATH="gs://$$COMPOSER_BUCKET/dags"
 
         echo "Uploading Repurchase DAG..."
-        gsutil cp Repurchase_data_usacase.py "$$DAG_PATH/"
+        gsutil cp DAG/Repurchase_data_usacase.py "$$DAG_PATH/"
 
         echo "Uploading SQL files..."
         gsutil -m rsync -r SQL "$$DAG_PATH/SQL"
