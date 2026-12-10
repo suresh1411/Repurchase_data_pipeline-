@@ -84,12 +84,10 @@ USECASE_NAME = "Repurchase Data Pipeline"
 #   cloudbuild.yaml
 #   README.md
 
-
 DAG_DIR = Path(__file__).resolve().parent
 
-SQL_DIR = PROJECT_DIR / "SQL"
-
-AUDIT_DIR = PROJECT_DIR / "AUDIT"
+SQL_DIR = DAG_DIR / "SQL"
+AUDIT_DIR = DAG_DIR / "AUDIT"
 
 
 # ==================================================

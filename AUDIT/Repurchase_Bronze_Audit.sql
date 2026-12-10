@@ -44,7 +44,7 @@ SELECT
   -- Records readable from the source CSV
   (
     SELECT COUNT(*)
-    FROM `suresh-dataengineering.Bronze_layer.Repurchase_source_external`
+    FROM `suresh-dataengineering.Bronze_layer.Repurchase_raw_data`
   ),
 
   -- Total records currently in Bronze
