@@ -58,16 +58,16 @@ WITH counts AS (
        AS rejected_count
 )
 SELECT
-  'Repurchase Data Pipeline',
-  GENERATE_UUID(),
-  'Bronze_layer.Repurchase_raw_data',
-  'Silver_layer.Repurchase_stage_data',
-  bronze_count,
-  bronze_count - silver_count,
-  silver_count,
-  rejected_count,
-  'SUCCESS',
-  CURRENT_TIMESTAMP(),
-  CURRENT_TIMESTAMP(),
-  NULL
+  'Repurchase Data Pipeline' AS USECASE_NAME,
+  GENERATE_UUID() AS RUN_ID,
+  'Bronze_layer.Repurchase_raw_data' AS SOURCE_TABLE,
+  'Silver_layer.Repurchase_stage_data' AS TARGET_TABLE,
+  CAST(bronze_count AS INT64) AS BRONZE_COUNT,
+  CAST(bronze_count - silver_count AS INT64) AS DUPLICATE_COUNT,
+  CAST(silver_count AS INT64) AS SILVER_COUNT,
+  CAST(rejected_count AS INT64) AS REJECTED_COUNT,
+  'SUCCESS' AS LOAD_STATUS,
+  CURRENT_TIMESTAMP() AS START_TIME,
+  CURRENT_TIMESTAMP() AS END_TIME,
+  CAST(NULL AS STRING) AS ERROR_MESSAGE
 FROM counts;
