@@ -8,16 +8,16 @@ steps:
         set -e
 
         COMPOSER_BUCKET="us-central1-sureshdag-41d5cf3a-bucket"
-        DAG_PATH="gs://${COMPOSER_BUCKET}/dags"
+        DAG_PATH="gs://$$COMPOSER_BUCKET/dags"
 
-        echo "Uploading DAG Python files..."
-        gsutil -m cp Repurchase_data_usacase.py airflow_monitoring.py ${DAG_PATH}/
+        echo "Uploading Repurchase DAG..."
+        gsutil cp Repurchase_data_usacase.py "$$DAG_PATH/"
 
         echo "Uploading SQL files..."
-        gsutil -m rsync -r SQL ${DAG_PATH}/SQL
+        gsutil -m rsync -r SQL "$$DAG_PATH/SQL"
 
         echo "Uploading AUDIT files..."
-        gsutil -m rsync -r AUDIT ${DAG_PATH}/AUDIT
+        gsutil -m rsync -r AUDIT "$$DAG_PATH/AUDIT"
 
         echo "Deployment completed successfully."
 
