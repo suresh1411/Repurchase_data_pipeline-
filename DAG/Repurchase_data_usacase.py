@@ -687,6 +687,34 @@ with DAG(
         },
     )
 
+    # ==================================================
+    # 9.1 CI/CD DEPLOYMENT TEST TABLE
+    # ==================================================
+
+    create_cicd_test_table = BigQueryInsertJobOperator(
+
+        task_id="create_repurchase_cicd_test_table",
+
+        project_id=PROJECT_ID,
+
+        location=LOCATION,
+
+        configuration={
+            "query": {
+                "query": """
+                    CREATE TABLE IF NOT EXISTS
+                    `suresh-dataengineering.Bronze_layer.Repurchase_CICD_Test`
+                    (
+                        EMP_NAME STRING,
+                        EMP_ID INT64,
+                        EMP_DESIGINATION STRING
+                    );
+                """,
+                "useLegacySql": False,
+            }
+        },
+    )
+
 
     # ==================================================
     # 10. BRONZE LAYER
@@ -866,6 +894,7 @@ with DAG(
         create_bronze_audit_table,
         create_silver_audit_table,
         create_golden_audit_table,
+        create_cicd_test_table,
     ] >> create_bronze
 
 
