@@ -7,13 +7,19 @@ steps:
       - |
         set -e
 
-        echo "Uploading DAG files to Cloud Composer..."
-        gsutil -m cp DAG/*.py gs://us-central1-sureshdag-fe9389ec-bucket/dags/
+        COMPOSER_BUCKET="us-central1-sureshdag-41d5cf3a-bucket"
+        DAG_PATH="gs://${COMPOSER_BUCKET}/dags"
 
-        echo "Uploading SQL files to Cloud Composer..."
-        gsutil -m rsync -r SQL gs://us-central1-sureshdag-fe9389ec-bucket/dags/SQL
+        echo "Uploading DAG Python files..."
+        gsutil -m cp Repurchase_data_usacase.py airflow_monitoring.py ${DAG_PATH}/
 
-        echo "Deployment completed."
+        echo "Uploading SQL files..."
+        gsutil -m rsync -r SQL ${DAG_PATH}/SQL
+
+        echo "Uploading AUDIT files..."
+        gsutil -m rsync -r AUDIT ${DAG_PATH}/AUDIT
+
+        echo "Deployment completed successfully."
 
 options:
   logging: CLOUD_LOGGING_ONLY
